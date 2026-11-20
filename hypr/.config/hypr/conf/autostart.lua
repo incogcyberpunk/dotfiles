@@ -26,6 +26,9 @@ hl.on("hyprland.start", function()
 	-- Load Notification Daemon
 	hl.exec_cmd("swaync")
 
+	-- Relay earlyoom's system-bus kill notices (earlyoom -n) to swaync
+	hl.exec_cmd("systembus-notify")
+
 	-- Equibop
 	hl.exec_cmd("equibop")
 

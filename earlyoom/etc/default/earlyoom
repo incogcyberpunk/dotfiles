@@ -1,0 +1,19 @@
+# earlyoom options, read by earlyoom.service as an EnvironmentFile.
+# Deploy as a root-owned copy, not a symlink (earlyoom can kill any process):
+#   sudo install -Dm644 ~/dotfiles/earlyoom/etc/default/earlyoom /etc/default/earlyoom
+#   sudo systemctl restart earlyoom
+#
+# systemd splits EARLYOOM_ARGS at spaces; text inside '...' stays one argument.
+# Process names are /proc/PID/comm, cut to 15 characters.
+#
+#   -r 3600   memory report in the journal once an hour
+#   -m 15     SIGTERM below 15% available memory (~1.9 GiB here), SIGKILL below 7.5%
+#   -n        desktop notification per kill; systembus-notify must be running
+#             in the session (started from hypr/conf/autostart.lua)
+#   --prefer  +300 kill score: Zen tab processes go first
+#   --avoid   -300 kill score: PID 1 and the user manager, the desktop, audio,
+#             tmux (every terminal and Kiro session runs in it) and Neovim
+#
+# No -g: Hyprland and Zen share a process group, so it would kill the session.
+# No -p: earlyoom.service already sets Nice=-20 and OOMScoreAdjust=-100.
+EARLYOOM_ARGS="-r 3600 -m 15 -n --prefer '^(Isolated Web Co|Web Content)$' --avoid '^(systemd|sshd|Hyprland|Xwayland|waybar|swaync|pipewire|pipewire-pulse|wireplumber|tmux: server|nvim)$'"
