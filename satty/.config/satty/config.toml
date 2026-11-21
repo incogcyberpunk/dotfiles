@@ -32,6 +32,8 @@ no-window-decoration = true
 zoom-factor = 1.25
 # experimental feature (0.20.1): The length to move the text when using arrow keys. defaults to 50.0
 text-move-length = 50.0 
+# experimental feature: history size for brush input smoothing (0 disables it, satty's default)
+brush-smooth-history-size = 5
 
 
 [keybinds]
