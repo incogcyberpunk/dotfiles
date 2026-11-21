@@ -48,19 +48,8 @@ blur = "u"
 highlight = "g"
 
 [font]
-family = "JetBrains Mono Nerd Font Propo"
+family = "Maple Mono NF"
 style = "Regular"
-fallback = [
-    "Noto Sans CJK JP",
-    "Noto Sans CJK SC",
-    "Noto Sans CJK TC",
-    "Noto Sans CJK KR",
-    "Noto Serif CJK JP",
-    "Noto Serif JP",
-    "IPAGothic",
-    "IPAexGothic",
-    "Source Han Sans"
-]
 
 [color-palette]
 palette = [
