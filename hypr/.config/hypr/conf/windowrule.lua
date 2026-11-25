@@ -87,3 +87,13 @@ hl.window_rule({
 	size = { 800, 600 },
 	rounding = 15,
 })
+
+-- Always float satty (screenshot annotation) and center it
+hl.window_rule({
+	name = "satty-float",
+	match = {
+		class = "com.gabm.satty",
+	},
+	float = true,
+	center = true,
+})

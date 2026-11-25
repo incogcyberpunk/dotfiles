@@ -45,5 +45,6 @@ if [[ $1 == ocr ]]; then
         notify "Text copied" "${text:0:120}"
     fi
 else
-    grim -l 3 "${args[@]}" - | satty -f -
+    # ppm is uncompressed, so satty skips PNG decoding on startup
+    grim -t ppm "${args[@]}" - | satty -f -
 fi
