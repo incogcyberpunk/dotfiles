@@ -6,7 +6,13 @@
 --         |___/|_|
 
 -- Monitor
-require("monitors")
+-- monitors.lua is local (written by SUPER+P / nwg-displays, gitignored).
+-- A fresh clone has none, so fall back to the committed default layout.
+if package.searchpath("monitors", package.path) then
+	require("monitors")
+else
+	require("monitorsDefault")
+end
 
 -- Workspace Rules
 require("workspaces")
