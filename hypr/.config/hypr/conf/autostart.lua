@@ -23,6 +23,9 @@ hl.on("hyprland.start", function()
 	-- Udiskie
 	hl.exec_cmd("udiskie")
 
+	-- Switch display mode when a cable is plugged in or out (SUPER+P to change it)
+	hl.exec_cmd("~/.config/hypr/scripts/displayHotplug.sh")
+
 	-- Load Notification Daemon
 	hl.exec_cmd("swaync")
 
