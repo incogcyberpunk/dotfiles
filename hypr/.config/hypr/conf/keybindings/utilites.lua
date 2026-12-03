@@ -4,10 +4,6 @@ local scripts = "~/.config/hypr/scripts"
 hl.bind("CTRL + ALT + R", hl.dsp.exec_cmd("waypaper --random"))
 hl.bind("CTRL + ALT + W", hl.dsp.exec_cmd("waypaper --restore"))
 
-hl.bind("SUPER + ALT + CTRL + L", hl.dsp.exec_cmd(scripts .. "/laptopDisplayEnable.sh"))
-hl.bind("SUPER + ALT + CTRL + M", hl.dsp.exec_cmd(scripts .. "/monitorDisplayEnable.sh"))
-hl.bind("SUPER + ALT + CTRL + B", hl.dsp.exec_cmd(scripts .. "/bothDisplaysEnable.sh"))
-
 hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + D", hl.dsp.window.move({ workspace = "+0" }))
 hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("magic"))
