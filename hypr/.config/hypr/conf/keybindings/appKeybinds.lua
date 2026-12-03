@@ -2,5 +2,4 @@
 hl.bind("SUPER + P", hl.dsp.exec_cmd("pkill rofi || ~/.config/hypr/scripts/displayMenu.sh"))
 -- SUPER+SHIFT+P is taken by the monitor screenshot, so nwg-displays lives on SUPER+CTRL+P
 hl.bind("SUPER + CTRL + P", hl.dsp.exec_cmd("nwg-displays"))
-hl.bind("ALT + V", hl.dsp.exec_cmd("vlc"))
-hl.bind("SUPER + W", hl.dsp.exec_cmd("ghosttty -e zsh -c impala"))
+-- hl.bind("ALT + V", hl.dsp.exec_cmd("vlc"))
