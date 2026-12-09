@@ -65,14 +65,14 @@ hl.layer_rule({
 	above_lock = 1,
 })
 
--- Float the QR code popup from ~/sysScripts/showQR.sh
+-- Float the QR code popup from ~/sysScripts/showQR.sh. No size here: the
+-- script sizes the window to fit the QR, which a fixed size would cut off.
 hl.window_rule({
 	name = "showQR-float",
 	match = {
 		class = "qr.popup",
 	},
 	float = true,
-	size = { 300, 500 },
 	rounding = 15,
 	border_color = "#89b4fa",
 })
