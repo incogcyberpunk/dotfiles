@@ -88,6 +88,23 @@ hl.window_rule({
 	rounding = 15,
 })
 
+-- Hide Zoom's annotation overlay (title "annotate_toolbar"). Zoom opens it on
+-- hover over a screen share. Tiled, it splits the screen and flickers in a
+-- loop; floating, it covers half the meeting. Parking it on a special
+-- workspace that is never shown disables it in practice.
+hl.window_rule({
+	name = "zoom-annotate-toolbar-hide",
+	match = {
+		class = "^(zoom)$",
+		title = "^(annotate_toolbar)$",
+	},
+	workspace = "special:zoom-hidden silent",
+	float = true,
+	no_initial_focus = true,
+	no_focus = true,
+	focus_on_activate = false,
+})
+
 -- Always float satty (screenshot annotation) and center it
 hl.window_rule({
 	name = "satty-float",
