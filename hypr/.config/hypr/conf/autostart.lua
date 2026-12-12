@@ -3,8 +3,6 @@
 
 -- Using `hl.on` to define an event listener for the event `hyprland.start`
 hl.on("hyprland.start", function()
-	hl.exec_cmd("systemctl --user start hyprland-session.target")
-
 	-- Publish this Hyprland instance's signature into the persistent tmux server.
 	-- The tmux server is spawned by tmuxSetup.service (a systemd user service under
 	-- default.target), so it comes up independently of Hyprland and never inherits
@@ -68,5 +66,4 @@ hl.on("hyprland.shutdown", function()
 	-- at a dead socket, making `hyprctl` in headless sessions fail confusingly.
 	-- Clearing it here keeps the server's env honest: set only while Hyprland runs.
 	os.execute("tmux set-environment -gu HYPRLAND_INSTANCE_SIGNATURE")
-	os.execute("systemctl --user stop hyprland-session.target")
 end)
