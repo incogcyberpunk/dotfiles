@@ -1,3 +1,11 @@
+-- dont_inhibit: apps such as virt-manager VMs can ask Hyprland to stop
+-- handling shortcuts (keyboard-shortcuts-inhibit) while they hold the keyboard.
+-- Binds with dont_inhibit = true ignore that request, so SUPER/ALT + N still
+-- switch workspaces from inside a VM.
+-- allow_input_capture: keeps a bind working while an input capture session is
+-- active (the InputCapture portal used by Deskflow / Input Leap). It does not
+-- help with VMs, which use the inhibit protocol above.
+
 local mainMod = "SUPER"
 local altMod = "ALT"
 
@@ -10,14 +18,14 @@ end
 
 for i = 1, 10 do
     local key = i % 10
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }), { dont_inhibit = true })
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
     hl.bind(mainMod .. " + CTRL + " .. key, function() moveAllWindows(i) end)
 end
 
 for i = 11, 20 do
     local key = i % 10
-    hl.bind(altMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(altMod .. " + " .. key, hl.dsp.focus({ workspace = i }), { dont_inhibit = true })
     hl.bind(altMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
     hl.bind(altMod .. " + CTRL + " .. key, function() moveAllWindows(i) end)
 end
