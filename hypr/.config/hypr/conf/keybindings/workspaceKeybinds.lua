@@ -2,9 +2,10 @@
 -- handling shortcuts (keyboard-shortcuts-inhibit) while they hold the keyboard.
 -- Binds with dont_inhibit = true ignore that request, so SUPER/ALT + N still
 -- switch workspaces from inside a VM.
--- allow_input_capture: keeps a bind working while an input capture session is
--- active (the InputCapture portal used by Deskflow / Input Leap). It does not
--- help with VMs, which use the inhibit protocol above.
+-- allow_input_capture: keeps a bind working while an app captures all
+-- keyboard and mouse input to forward it to another computer (keyboard/mouse
+-- sharing tools). Nothing here uses that, and it does not help with VMs,
+-- which use the inhibit protocol above.
 
 local mainMod = "SUPER"
 local altMod = "ALT"
