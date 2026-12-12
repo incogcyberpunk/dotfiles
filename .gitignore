@@ -3,3 +3,4 @@ hypr/.config/hypr/monitors.conf
 waypaper/.config/waypaper/config.ini
 LOCAL/.local/share/applications
 hypr/.config/hypr/monitors.lua
+hypr/.config/hypr/workspaces.conf
