@@ -7,13 +7,11 @@
 #        |___/|_|
 #
 
-SERVICE="hypridle"
+SERVICE="hypridle.service"
 if [[ "$1" == "toggle" ]]; then
-    if pgrep -x "$SERVICE" >/dev/null; then
-        killall hypridle
-        notify-send "Hypridle" "Hypridle has been stopped."
+    if systemctl --user is-active --quiet "$SERVICE"; then
+        systemctl --user stop "$SERVICE" && notify-send "Hypridle" "Hypridle has been stopped."
     else
-        hyprctl dispatch "hl.dsp.exec_cmd('hypridle')"
-        notify-send "Hypridle" "Hypridle has been started."
+        systemctl --user start "$SERVICE" && notify-send "Hypridle" "Hypridle has been started."
     fi
 fi
