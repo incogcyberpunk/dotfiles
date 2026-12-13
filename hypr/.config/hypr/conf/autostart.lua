@@ -33,9 +33,8 @@ hl.on("hyprland.start", function()
 	-- Equibop
 	hl.exec_cmd("equibop")
 
-	-- Launch hyprsunset and the systemd-managed idle daemon
+	-- Launch hyprsunset (hypridle.service is enabled under graphical-session.target)
 	hl.exec_cmd("hyprsunset")
-	hl.exec_cmd("systemctl --user start hypridle.service")
 
 	-- Setup cliphist to store images and text
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")

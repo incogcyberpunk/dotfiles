@@ -12,22 +12,6 @@ SYSTEMD_SOURCE=$(cd -- "$ROOT/../userSystemd/.config/systemd/user" && pwd)
 install -D -m 0644 "$SYSTEMD_SOURCE/battery-profile-notify.service" "$HOME/.config/systemd/user/battery-profile-notify.service"
 install -D -m 0644 "$SYSTEMD_SOURCE/hypridle.service.d/battery-profile.conf" "$HOME/.config/systemd/user/hypridle.service.d/battery-profile.conf"
 
-AUTOSTART=${XDG_CONFIG_HOME:-$HOME/.config}/hypr/conf/autostart.lua
-if [[ -f $AUTOSTART ]]; then
-    python - "$AUTOSTART" <<'PY'
-from pathlib import Path
-import sys
-path = Path(sys.argv[1])
-text = path.read_text()
-old = 'hl.exec_cmd("hypridle")'
-new = 'hl.exec_cmd("systemctl --user start hypridle.service")'
-if old in text:
-    path.write_text(text.replace(old, new, 1))
-elif new not in text:
-    raise SystemExit(f"Could not locate Hypridle autostart in {path}")
-PY
-fi
-
 # Hyprland: keep battery animation savings across config reloads, and let the
 # SUPER+SHIFT+A toggle take ownership. Patches are idempotent.
 HYPR=${XDG_CONFIG_HOME:-$HOME/.config}/hypr
