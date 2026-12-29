@@ -104,16 +104,16 @@ label() {
 after_switch() { # mode
     echo "$1" > "$STATE_DIR/mode"
     now > "$STATE_DIR/last_switch"
-    # Let the autoreload apply the layout before restoring per-monitor wallpapers.
+    # Give Hyprland a moment to apply the layout before restoring per-monitor wallpapers.
     (sleep 1.5; waypaper --restore >/dev/null 2>&1) </dev/null >/dev/null 2>&1 &
     disown || true
 }
 
 write_monitors() { # content
     # Redirect into the file instead of replacing it, so a symlink stays intact.
-    if [[ ! -f "$MONITORS_FILE" ]] || [[ "$(cat "$MONITORS_FILE")" != "$1" ]]; then
-        printf '%s\n' "$1" > "$MONITORS_FILE"
-    fi
+    printf '%s\n' "$1" > "$MONITORS_FILE"
+    # Reload explicitly: autoreload misses unchanged files and recreated ones.
+    hyprctl reload >/dev/null
 }
 
 apply_preset() { # mode
