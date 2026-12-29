@@ -102,10 +102,10 @@
   // Clock
   "clock": {
     "format": "{:%H:%M %a %b %d}",
-    // No hover tooltip: it floated over the nepaliPatro popup the click opens.
+    // No hover tooltip: it floated over the nepaliPatro popup (patro --popup).
     "tooltip": false,
-    "on-click": "~/github/nepaliPatro/patro",
-    "on-click-right": "~/github/nepaliPatro/patro --notify",
+    "on-click": "~/Projects/nepali-patro/patro",
+    "on-click-right": "~/Projects/nepali-patro/patro --notify",
   },
   "group/middle": {
     "orientation": "horizontal",

@@ -44,7 +44,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("ghostty --class=dev.incog.tmux -e tmux a ")
 
 	-- Load the nepali date
-	hl.exec_cmd("~/nepaliPatro/patro --notify")
+	hl.exec_cmd("~/Projects/nepali-patro/patro --notify")
 
 	-- Start dynamic cursors plugin
 	hl.exec_cmd("hyprpm reload ")
