@@ -58,7 +58,7 @@ return {
         -- writable but delegates the actual write to a BufWriteCmd event.
         vim.bo[buf].buftype = 'acwrite'
         vim.api.nvim_create_autocmd('BufWriteCmd', {
-          buffer = buf,
+          buf = buf,
           callback = function()
             mf.synchronize()
           end,

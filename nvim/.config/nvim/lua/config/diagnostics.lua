@@ -13,20 +13,22 @@ vim.diagnostic.config({
   },
   -- Show source server name in float
   float = { source = true, border = 'rounded' },
+  -- Show the float after every jump, including the default [d / ]d
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+      end
+    end,
+  },
 })
-
--- Override the defaults to also show the float on jump
-vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end,
-  mergedOpts('Go to previous diagnostic'))
-vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end,
-  mergedOpts('Go to next diagnostic'))
 
 -- Error-only jumps (not provided by defaults)
 vim.keymap.set('n', '[e',
-  function() vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.ERROR }) end,
+  function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR }) end,
   mergedOpts('Go to previous error'))
 vim.keymap.set('n', ']e',
-  function() vim.diagnostic.jump({ count = 1, float = true, severity = vim.diagnostic.severity.ERROR }) end,
+  function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end,
   mergedOpts('Go to next error'))
 
 
